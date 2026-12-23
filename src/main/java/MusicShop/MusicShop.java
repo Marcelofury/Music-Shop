@@ -54,6 +54,12 @@ public class MusicShop {
 // - abstract method clean() that returns a String
 // - abstract method inspect() that returns a String
 
+    interface Maintainable{
+        String clean();
+        String inspect();
+
+    }
+
 
 // Step 4: Create a concrete class StringedInstrument that extends Instrument
 // This should include:
