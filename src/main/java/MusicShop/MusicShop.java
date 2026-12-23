@@ -157,6 +157,54 @@ public class MusicShop {
 // - implementation of the abstract play() method
 // - implementation of all required interface methods
 
+    // Step 6: Create a concrete class Piano that extends Instrument and implements interfaces
+    class Piano extends Instrument implements Tunable, Maintainable {
+        // Additional field specific to Piano
+        private boolean isGrand;
+
+        // Constructor
+        public Piano(String name, int year, boolean isGrand) {
+            super(name, year);
+            this.isGrand = isGrand;
+        }
+
+        // Implementation of abstract method from parent
+        @Override
+        public String play() {
+            return "Playing the " + (isGrand ? "grand" : "upright") + " piano";
+        }
+
+        // Override parent method to add more details
+        @Override
+        public String getInstrumentDetails() {
+            return super.getInstrumentDetails() + ", Type: " + (isGrand ? "Grand" : "Upright");
+        }
+
+        // Implement methods from Tunable interface
+        @Override
+        public String tune() {
+            return "Tuning the piano";
+        }
+
+        @Override
+        public String adjustPitch(boolean up) {
+            return up ? "Increasing pitch of the piano" : "Decreasing pitch of the piano";
+        }
+
+        // Implement methods from Maintainable interface
+        @Override
+        public String clean() {
+            return "Cleaning the piano keys and interior";
+        }
+
+        @Override
+        public String inspect() {
+            return "Inspecting the " + (isGrand ? "grand" : "upright") + " piano from " + year;
+        }
+    }
+
+
+
 
 // Step 7: Create a public class MusicShop to test the classes
 // This should include:
