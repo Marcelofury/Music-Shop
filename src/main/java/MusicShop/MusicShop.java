@@ -102,6 +102,52 @@ public class MusicShop {
 // - constructor that initializes all fields
 // - implementation of all required interface methods
 
+    // Step 5: Create a concrete class Guitar that extends StringedInstrument and implements interfaces
+    class Guitar extends StringedInstrument implements Tunable, Maintainable {
+        // Additional field specific to Guitar
+        private String guitarType;
+
+        // Constructor
+        public Guitar(String name, int year, int numberOfStrings, String guitarType) {
+            super(name, year, numberOfStrings); // Call parent constructor
+            this.guitarType = guitarType;
+        }
+
+        // Override play method to be more specific
+        @Override
+        public String play() {
+            return "Playing the " + guitarType + " guitar with " + getNumberOfStrings() + " strings";
+        }
+
+        // Override parent method to add more details
+        @Override
+        public String getInstrumentDetails() {
+            return super.getInstrumentDetails() + ", Type: " + guitarType;
+        }
+
+        // Implement methods from Tunable interface
+        @Override
+        public String tune() {
+            return "Tuning the " + guitarType + " guitar";
+        }
+
+        @Override
+        public String adjustPitch(boolean up) {
+            return up ? "Increasing pitch of the guitar" : "Decreasing pitch of the guitar";
+        }
+
+        // Implement methods from Maintainable interface
+        @Override
+        public String clean() {
+            return "Cleaning the " + guitarType + " guitar";
+        }
+
+        @Override
+        public String inspect() {
+            return "Inspecting the " + guitarType + " guitar from " + year;
+        }
+    }
+
 
 // Step 6: Create a concrete class Piano that extends Instrument
 // and implements Tunable and Maintainable
