@@ -68,6 +68,32 @@ public class MusicShop {
 // - implementation of the abstract play() method
 // - override getInstrumentDetails() to include number of strings
 
+   class StringedInstrument extends Instrument {
+        private int numberOfStrings;
+
+        public StringedInstrument(String name,int year, int numberOfStrings) {
+            super(name, year);
+            this.numberOfStrings = numberOfStrings;
+        }
+
+        @Override
+        public  String play(){
+            return "Playing the stringed instrument";
+        }
+
+       @Override
+       public String getInstrumentDetails() {
+           return super.getInstrumentDetails() + ", Strings: " + numberOfStrings;
+       }
+
+       // Getter for number of strings
+       public int getNumberOfStrings() {
+           return numberOfStrings;
+       }
+
+
+}
+
 
 // Step 5: Create a concrete class Guitar that extends StringedInstrument
 // and implements Tunable and Maintainable
